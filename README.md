@@ -4,6 +4,29 @@ Kubernetes infrastructure for the **Slow Road Armenia** app + PostgreSQL on AWS 
 Terraform provisions the VPC, the cluster and Argo CD; Argo CD then deploys the
 `charts/slowroad` Helm chart from this repository.
 
+## Platform
+
+| Decision | Choice |
+| --- | --- |
+| Kubernetes | Amazon EKS with an EKS managed node group of EC2 instances (two `m7i-flex.large`) |
+| Region | `eu-north-1` (Stockholm) |
+| Environments | One. The `devops-infra` cluster is the only environment; there is no separate staging |
+| GitOps branch | Argo CD tracks `main`. Changes merged to `main` are synced to the cluster |
+| Budget | $300 per month |
+
+Approximate on-demand cost while the cluster runs around the clock:
+
+| Item | ~USD / month |
+| --- | --- |
+| EKS control plane ($0.10/h) | 73 |
+| 2 × `m7i-flex.large` nodes | 130 |
+| NAT gateway + its public IPv4 address (before data processing) | 38 |
+| EBS (node root volumes + 5Gi database volume) | 5 |
+| **Total** | **~246** |
+
+Run `terraform destroy` when the cluster is not needed; the S3 state bucket is the only
+thing left behind and costs cents.
+
 ## Layout
 
 ```
