@@ -21,3 +21,9 @@ variable "namespace" {
   type        = string
   default     = "slowroad"
 }
+
+variable "instance_type" {
+  description = "EC2 instance type"
+  type        = string
+  default     = "m7i-flex.large"
+}
