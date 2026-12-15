@@ -1,7 +1,7 @@
 variable "region" {
   description = "AWS region"
   type        = string
-  default     = "eu-central-1"
+  default     = "eu-north-1"
 }
 
 variable "cluster_name" {
@@ -22,11 +22,8 @@ variable "namespace" {
   default     = "slowroad"
 }
 
-variable "admin_email" {
-  type = string
-}
-
-variable "admin_password" {
-  type      = string
-  sensitive = true
+variable "instance_type" {
+  description = "EC2 instance type"
+  type        = string
+  default     = "m7i-flex.large"
 }
